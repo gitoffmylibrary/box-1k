@@ -1,8 +1,9 @@
 <h1 align="center">BOX</h1>
 
-<p align="center"><strong>A 3D ray tracer in 1,024 bytes, including the macOS executable header.</strong></p>
+<p align="center"><strong>A 1,024-byte ray tracer for macOS and a 32-byte point renderer for VGA.</strong></p>
 
 <p align="center">
+  <a href="box32/README.md">Run BOX 32</a> ·
   <a href="src/box.s">Still source</a> ·
   <a href="src/motion.s">Motion source</a> ·
   <a href="SKILL.md">Agent guide</a> ·
@@ -20,6 +21,25 @@
 
 <p align="center"><em>Hello?</em> · 19 shots · 1,440 frames · One BOX Motion executable drew every frame, even the lettering.</p>
 
+## One more thing · BOX 32
+
+We made *Cattle Drive*, a 24-second stop-motion short, with a [32-byte renderer](box32/README.md). It projects colored 3D points onto a VGA screen. We posed the cast 111 times and ran the same binary once per pose.
+
+<p align="center">
+  <a href="box32/images/arrival.png"><img width="32%" src="box32/images/arrival.png" alt="An alien arrives in a flying saucer"></a>
+  <a href="box32/README.md"><img width="32%" src="box32/images/beam.gif" alt="A tractor beam lifts a calf out of a valley"></a>
+  <a href="box32/images/getaway.png"><img width="32%" src="box32/images/getaway.png" alt="The calf makes a getaway in the saucer"></a>
+</p>
+
+```text
+b0 13 cd 10 fa bc 1e 01 1f 59 5b 58 f6 fb 98 69
+f8 40 01 58 f6 fb 98 93 88 a1 60 7e e2 ec f4 9f
+```
+
+That’s the [entire renderer](box32/v32.bin), including its constants. The [loader](box32/boot0.s) clears AX before entry. Models, the virtual PC and stop-motion timing are separate. With Python 3 and QEMU installed, run `python3 box32/demo.py` to reproduce the pasture frame and check its VGA hash.
+
+[Read the assembly](box32/v32.s) · [Run the demo](box32/README.md#render-your-first-frame) · [Make a model](box32/README.md#make-a-model)
+
 ## How much fits in a kilobyte?
 
 BOX started with a bet. Could an agent with no knowledge of the renderer make a model, light it, and export a real mesh using a program that fits in 1 KiB? The first agent built a [579-box lighthouse island](examples/island.scene). Another built a [waving robot](examples/robot.scene). They inspired a [one-minute short film](film/README.md).
@@ -31,7 +51,7 @@ The trick is to give the renderer just one shape. Two corners define a box. A li
 | [Still](src/box.s) | Text scene | 1024 × 1024 RGB image or STL |
 | [Motion](src/motion.s) | Binary shot | 720 × 1280 RGB sequence or first-pose STL |
 
-**Each build is 1,024 bytes and runs independently.** Both include perspective, four samples per pixel, hard shadows and mesh export. Motion trades the text parser for a clock and animation curves. The byte count includes the complete executable. Models, assembly listings, audio and development tools are separate.
+**Each Mac build is 1,024 bytes, including its executable header, with zero linked libraries.** Both include perspective, four samples per pixel, hard shadows and mesh export. Motion trades the text parser for a clock and animation curves. The byte count includes the complete executable. Models, assembly listings, audio and development tools are separate.
 
 ## Verify the 1 KiB build
 
@@ -63,7 +83,7 @@ The last command converts the finished image for viewing. To build your own mode
 | macOS on Intel | Targets x86-64 with SSE4.1. Native hardware remains unverified. |
 | Linux, Windows, iOS, Android | No native builds. Scene files and source are portable text. |
 
-The binaries are unsigned and use macOS system calls directly. Use trusted input files. BOX Motion assumes well-formed data. [Agents can start here.](SKILL.md)
+The two Mac binaries are unsigned and use macOS system calls directly. Use trusted input files. BOX Motion assumes well-formed data. [Agents can start here.](SKILL.md)
 
 ## Still gallery
 
@@ -77,7 +97,7 @@ Click a scene name to inspect the model. Each PNG preserves the pixels from BOX.
 | ![Cherry blossoms above a red bridge and waterfall](docs/images/spring.png) | ![Lighthouse, keeper's house and a boat](docs/images/island.png) |
 | 388 boxes | 579 boxes |
 
-## Where the limits show
+## Limits of the 1 KiB builds
 
 BOX draws axis-aligned boxes with flat colors. There is no general mesh importer or editor UI. Export produces twelve triangles per box, including hidden faces where parts touch. The renderer tests each ray against the scene, so dense scenes take longer.
 

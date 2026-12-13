@@ -4,3 +4,5 @@ bin/* binary
 *.png binary
 *.gif binary
 *.csv -text whitespace=cr-at-eol
+
+/box32/*.bin binary

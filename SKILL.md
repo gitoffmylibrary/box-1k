@@ -1,6 +1,6 @@
 ---
 name: box-1k
-description: Create editable 3D box scenes, render stills or animated shots, and export binary STL with the BOX 1 KiB macOS executables. Use for BOX models, size verification, and the Hello? demo film.
+description: Create editable 3D box scenes, render stills or animated shots, and export binary STL with the BOX 1 KiB macOS executables. Also run BOX 32 VGA point models. Use for BOX models, size verification and demo films.
 ---
 
 # Using BOX from an agent
@@ -13,6 +13,10 @@ cd box-1k
 ```
 
 Run all remaining commands from the repository root. No plugin installation or global PATH changes are needed. Keep the executable and source together if you want to run the verification tools.
+
+## For the 32-byte VGA renderer
+
+Use [BOX 32](box32/README.md) for point scenes. Run `python3 box32/demo.py` from the root with QEMU on PATH, then inspect `out/box32/pasture.ppm` and the VGA hash. For custom points, use `python3 box32/demo.py --model path/to/model.points`. Only the renderer is 32 bytes. Use the disposable guest, never a physical drive. The remaining instructions apply to the two 1 KiB Mac builds.
 
 ## Check the host
 
