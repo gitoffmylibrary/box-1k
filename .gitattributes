@@ -1,0 +1,6 @@
+* text=auto eol=lf
+bin/* binary
+*.box binary
+*.png binary
+*.gif binary
+*.csv -text whitespace=cr-at-eol

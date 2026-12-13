@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.o
+*.ppm
+*.stl
+*.wav
+*.mp4
+/build/
+/out/
+/film/frames/
+/film/tests/
+/film/ledger.csv
+/film/shots/*.box
+!/film/shots/06.box
+!/film/shots/12.box
