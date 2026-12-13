@@ -5,7 +5,14 @@ description: Create editable 3D box scenes, render stills or animated shots, and
 
 # Using BOX from an agent
 
-Use the checkout containing this file. If you have only the repository URL, clone it with Git, then enter the checkout. No plugin installation or global PATH changes are needed. Keep the executable and source together if you want to run the verification tools.
+Use the checkout containing this file. For a fresh install, run the following in the directory where you keep projects.
+
+```sh
+git clone https://github.com/gitoffmylibrary/box-1k.git
+cd box-1k
+```
+
+Run all remaining commands from the repository root. No plugin installation or global PATH changes are needed. Keep the executable and source together if you want to run the verification tools.
 
 ## Check the host
 

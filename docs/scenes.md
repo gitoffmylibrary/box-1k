@@ -27,7 +27,7 @@ Try replacing the first row with `0 0 300 0 0 -300 110 0 0 0 -110 0` for a front
 xmin ymin zmin xmax ymax zmax R G B
 ```
 
-- Write signed ASCII integers separated by whitespace. Use an ASCII minus sign. Comments, decimal points and labels are unsupported.
+- Separate signed ASCII integers with spaces and end each row with a newline. Use an ASCII minus sign. Comments, decimal points and labels are unsupported.
 - Keep each minimum below the corresponding maximum. Use RGB values of 0 through 255. To move the orange cube up ten units, change its Y values from −40 and 40 to −30 and 50.
 - Use modest coordinates. The engine evaluates rays with single-precision floats. Keep the eye outside all solids. In an exact depth tie the first box wins.
 - Include the camera and at least one box. Keep the complete input under 65,536 bytes. The parser checks triple counts and some syntax, but assumes sensible ranges.

@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <img width="19%" src="docs/images/hello.png" alt="A little robot waves under the word HELLO">
-  <img width="19%" src="docs/images/duck.png" alt="A yellow rubber duck on the night sea">
-  <img width="19%" src="docs/images/beacon.gif" alt="The sun rises as the camera moves around a striped lighthouse">
-  <img width="19%" src="docs/images/heart.png" alt="A blue robot sends a pink heart">
-  <img width="19%" src="docs/images/perch.png" alt="The duck lands on the robot">
+  <img width="18%" src="docs/images/hello.png" alt="A little robot under the word HELLO?">
+  <img width="18%" src="docs/images/duck.png" alt="A yellow rubber duck on the night sea">
+  <img width="18%" src="docs/images/beacon.gif" alt="The sun rises as the camera moves around a striped lighthouse">
+  <img width="18%" src="docs/images/heart.png" alt="A blue robot sends a pink heart">
+  <img width="18%" src="docs/images/perch.png" alt="The duck lands on the robot">
 </p>
 
 <p align="center"><em>Hello?</em> · 19 shots · 1,440 frames · One BOX Motion executable drew every frame, even the lettering.</p>
@@ -26,12 +26,12 @@ BOX started with a bet. Could an agent with no knowledge of the renderer make a 
 
 The trick is to give the renderer just one shape. Two corners define a box. A list of boxes can become a computer, a garden, or a character. The same geometry drives both the ray tracer and the STL exporter.
 
-| Standalone build | Input | Output | Whole file |
-| --- | --- | --- | ---: |
-| [BOX Still](src/box.s) | Text scene | 1024 × 1024 RGB image or STL | 1,024 bytes |
-| [BOX Motion](src/motion.s) | Binary shot | 720 × 1280 RGB sequence or first-pose STL | 1,024 bytes |
+| Build | Input | Output |
+| --- | --- | --- |
+| [Still](src/box.s) | Text scene | 1024 × 1024 RGB image or STL |
+| [Motion](src/motion.s) | Binary shot | 720 × 1280 RGB sequence or first-pose STL |
 
-Each executable runs independently. Both include perspective, four samples per pixel, hard shadows and mesh export. Motion trades the text parser for a clock and animation curves. The byte limit applies to each **complete executable**. Models, assembly listings, audio and development tools are separate.
+**Each build is 1,024 bytes and runs independently.** Both include perspective, four samples per pixel, hard shadows and mesh export. Motion trades the text parser for a clock and animation curves. The byte count includes the complete executable. Models, assembly listings, audio and development tools are separate.
 
 ## Verify the 1 KiB build
 
@@ -42,7 +42,7 @@ wc -c bin/box bin/box-motion
 shasum -a 256 -c SHA256SUMS
 ```
 
-Expect **1,024 bytes per file**, 2,048 total. To check the source yourself with Clang and Python 3.9+, run `python3 tools/rebuild.py`. It extracts each complete assembled section and compares it byte for byte with the corresponding executable. [See the byte budget and inspection steps.](docs/design.md)
+Expect **1,024 bytes per file**, 2,048 total, and two successful checksum checks. To check the source yourself with Clang and Python 3.9+, run `python3 tools/rebuild.py`. It extracts each complete assembled section and compares it byte for byte with the corresponding executable. [See the byte budget and inspection steps.](docs/design.md)
 
 ## Render your first scene
 
@@ -65,9 +65,9 @@ The last command converts the finished image for viewing. To build your own mode
 
 The binaries are unsigned and use macOS system calls directly. Use trusted input files. BOX Motion assumes well-formed data. [Agents can start here.](SKILL.md)
 
-## From the still renderer
+## Still gallery
 
-Click a scene name to inspect its entire model. Each PNG preserves the pixels from BOX.
+Click a scene name to inspect the model. Each PNG preserves the pixels from BOX.
 
 | [Pocket camera](examples/camera.scene) | [Desktop](examples/desktop.scene) |
 | :---: | :---: |
