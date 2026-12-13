@@ -8,7 +8,8 @@
   <a href="src/motion.s">Motion source</a> ·
   <a href="SKILL.md">Agent guide</a> ·
   <a href="docs/design.md">Inside the engine</a> ·
-  <a href="film/README.md">Render the film</a>
+  <a href="film/README.md">Render the film</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
 
 <p align="center">
