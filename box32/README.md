@@ -1,6 +1,6 @@
 # BOX 32
 
-**A perspective point renderer in 32 bytes of 16-bit x86.** It sets VGA mode 13h, divides two coordinates by depth, writes a palette index for each point and halts. That is enough to photograph a stop-motion film.
+**A 3D point-cloud renderer in 32 bytes of 16-bit x86.** It sets VGA mode 13h, divides two coordinates by depth, writes a palette index for each point and halts. That is enough to photograph a stop-motion film.
 
 <p align="center">
   <img src="images/beam.gif" width="512" alt="A flying saucer lifts a spotted calf out of a valley at sunset">

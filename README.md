@@ -1,6 +1,6 @@
 <h1 align="center">BOX</h1>
 
-<p align="center"><strong>A 1,024-byte ray tracer for macOS and a 32-byte point renderer for VGA.</strong></p>
+<p align="center"><strong>A 1,024-byte ray tracer for macOS and a 32-byte 3D point-cloud renderer for VGA.</strong></p>
 
 <p align="center">
   <a href="box32/README.md">Run BOX 32</a> ·
@@ -24,7 +24,7 @@
 
 ## One more thing · BOX 32
 
-We made *Cattle Drive*, a 24-second stop-motion short, with a [32-byte renderer](box32/README.md). It projects colored 3D points onto a VGA screen. We posed the cast 111 times and ran the same binary once per pose.
+We made *Cattle Drive*, a 24-second stop-motion short, with [BOX 32](box32/README.md). This 32-byte 3D point-cloud renderer projects each colored point onto a VGA screen. We posed the cast 111 times and ran the same binary once per pose.
 
 <p align="center">
   <a href="box32/images/arrival.png"><img width="32%" src="box32/images/arrival.png" alt="An alien arrives in a flying saucer"></a>
